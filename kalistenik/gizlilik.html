@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalistenik gizlilik politikası</title>
+<meta name="description" content="Kalistenik uygulaması hangi veriyi nerede saklar, kim görür, nasıl silinir.">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1f22;--muted:#5d636b;--line:#e3e1da;--acc:#1f7a5a;--warn-bg:#fff4d6;--warn-ink:#6b4e00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121416;--card:#1b1e21;--ink:#eceae4;--muted:#a3a8ae;--line:#2c3034;--acc:#5cc59a;--warn-bg:#3a3010;--warn-ink:#f3d98a}}
+:root[data-theme="dark"]{--bg:#121416;--card:#1b1e21;--ink:#eceae4;--muted:#a3a8ae;--line:#2c3034;--acc:#5cc59a;--warn-bg:#3a3010;--warn-ink:#f3d98a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;line-height:1.2;margin:8px 0 4px}
+h2{font-size:1.15rem;margin:28px 0 8px}
+h3{font-size:1rem;margin:18px 0 6px}
+p,li{margin:6px 0}
+ul{padding-left:20px;margin:6px 0}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:8px 6px;border-top:1px solid var(--line)}
+.tbl th{font-weight:600;color:var(--muted);border-top:0;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
+.ph{background:var(--warn-bg);color:var(--warn-ink);border-radius:6px;padding:1px 6px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a{color:var(--acc)}
+.lang{display:flex;gap:8px;margin:0 0 8px}
+.lang a{font-size:.9rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink);background:var(--card)}
+code{font-size:.88em;background:var(--line);padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
+</style>
+</head>
+<body>
+<main>
+<nav class="lang"><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
+
+<section id="tr" lang="tr">
+<h1>Gizlilik politikası</h1>
+<p class="sub">Kalistenik · Son güncelleme: 13.12.2026</p>
+
+<div class="card">
+<p><b>Kısaca:</b> Gerçek adını, telefonunu ya da konumunu istemeyiz. Reklam yok, izleme yok, veri satışı yok. Antrenman kayıtların önce telefonunda, karakter kurarsan ayrıca Google Firebase'de yedeklenir. Hesabını istediğin an silebilirsin.</p>
+</div>
+
+<h2>1. Telefonunda saklananlar</h2>
+<p>Uygulama tarayıcı / uygulama deposunda (localStorage, IndexedDB) şunları tutar:</p>
+<ul>
+<li>Programın, hareket seviyelerin, antrenman kayıtların ve notların</li>
+<li>Hareket işaretlerin (kolay / zor / ağrı) ve test sonuçların</li>
+<li>Ayarlar (ses açık/kapalı, görünüm, sihirbaz cevapları: gün sayısı, aletler, hedefler)</li>
+<li>Karakterin (takma ad, goril) ve oturum anahtarı</li>
+<li>Eklediğin kendi ses dosyaların (yalnız telefonda kalır, hiçbir yere gönderilmez)</li>
+</ul>
+
+<h2>2. Bulutta saklananlar (karakter kurarsan)</h2>
+<p>Misafir olarak kullanırsan buluta hiçbir şey gitmez. Karakter kurunca veriler <b>Google Firebase</b> (Cloud Firestore) üzerinde saklanır:</p>
+<div class="card">
+<table class="tbl">
+<tr><th>Veri</th><th>Kim görür</th></tr>
+<tr><td>Rastgele kullanıcı kimliği (anonim giriş, Firebase Authentication)</td><td>Yalnız sistem</td></tr>
+<tr><td>Takma ad, goril, oluşturma zamanı, loca listen</td><td>Yalnız sen</td></tr>
+<tr><td>Yedek: program, seviyeler, antrenman kayıtları ve notlar, testler</td><td>Yalnız sen</td></tr>
+<tr><td>Loca satırın: takma ad, goril, rol, katılma zamanı, kullandığın davet kodu, puan özeti (güç, haftalık/aylık emek, seri)</td><td>Yalnız o locanın üyeleri</td></tr>
+<tr><td>Eski profilden geçtiysen: eski profil adı → kullanıcı kimliğin eşlemesi</td><td>Yalnız sistem</td></tr>
+</table>
+</div>
+<p>Locada notların, kayıtların, seviyelerin ve programın <b>görünmez</b>; yalnız ad, goril ve puan sayıları görünür.</p>
+<p><b>E-posta bağlarsan</b> (bu özellik geldiğinde): e-posta adresin yalnız giriş için Firebase Authentication'da saklanır, kimseye gösterilmez.</p>
+
+<h2>3. Üçüncü taraflar</h2>
+<ul>
+<li><b>Google Firebase</b> (Authentication, Cloud Firestore): veriyi saklar. Hizmeti sunarken IP adresi gibi teknik bilgileri güvenlik için işleyebilir. <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase gizlilik</a></li>
+<li><b>YouTube</b> (youtube-nocookie.com): bir hareket videosunu açarsan video YouTube'dan yüklenir. <a href="https://policies.google.com/privacy" rel="noopener">Google gizlilik</a></li>
+<li><b>Google Fonts</b>: web sürümü yazı tiplerini Google'dan yükler.</li>
+</ul>
+<p>Reklam, analiz (analytics), izleme ya da çökme raporu aracı kullanılmaz. Veri satılmaz, reklam için paylaşılmaz.</p>
+
+<h2>4. İstemediklerimiz</h2>
+<p>Gerçek ad, telefon, konum, rehber, kamera, mikrofon, sağlık uygulaması verisi istenmez.</p>
+
+<h2>5. Güvenlik</h2>
+<p>Bağlantılar HTTPS ile şifrelidir. Firestore kuralları, kişisel belgelerini yalnız senin, loca satırlarını yalnız loca üyelerinin okumasına izin verir.</p>
+
+<h2>6. Saklama ve silme</h2>
+<ul>
+<li>Veriler sen silene kadar saklanır.</li>
+<li><b>Uygulamada:</b> Kayıt › Hesap › <b>Hesabı sil</b>. Karakterin, yedeğin, loca satırların ve anonim hesabın silinir. Kurucusu olduğun locada kuruculuk en eski üyeye geçer; başka üye yoksa loca silinir.</li>
+<li><b>Uygulama olmadan:</b> <a href="hesap_sil.html">Hesap silme sayfası</a>.</li>
+<li>Misafir verisi yalnız telefondadır; uygulamayı silmek ya da tarayıcı verisini temizlemek onu siler.</li>
+</ul>
+
+<h2>7. Hakların</h2>
+<p>KVKK ve GDPR kapsamında verine erişme, düzeltme ve silme hakkın var. Bunun için bize yaz.</p>
+
+<h2>8. Çocuklar</h2>
+<p>Uygulama 13 yaş altı çocuklara yönelik değildir.</p>
+
+<h2>9. İletişim</h2>
+<p>Geliştirici ve iletişim: <b>Zeynel</b></p>
+<p>Bu politika değişirse bu sayfa ve tarih güncellenir.</p>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>Privacy policy</h1>
+<p class="sub">Kalistenik · Last updated: 13.12.2026</p>
+
+<div class="card">
+<p><b>In short:</b> We do not ask for your real name, phone number or location. No ads, no tracking, no data sales. Your workout data lives on your device and, if you create a character, is backed up to Google Firebase. You can delete your account at any time.</p>
+</div>
+
+<h2>1. Stored on your device</h2>
+<ul>
+<li>Your program, exercise levels, workout log and notes</li>
+<li>Exercise feedback (easy / hard / pain) and test results</li>
+<li>Settings (sound, view, setup answers: days per week, equipment, goals)</li>
+<li>Your character (nickname, gorilla avatar) and sign-in token</li>
+<li>Sound files you add yourself (never uploaded)</li>
+</ul>
+
+<h2>2. Stored in the cloud (only if you create a character)</h2>
+<p>Guest use sends nothing to the cloud. With a character, data is stored in <b>Google Firebase</b> (Cloud Firestore):</p>
+<ul>
+<li>A random user ID (anonymous sign-in, Firebase Authentication) — system only</li>
+<li>Nickname, avatar, creation time, list of your groups ("loca") — only you</li>
+<li>Backup of your program, levels, workout log, notes and tests — only you</li>
+<li>Your group row: nickname, avatar, role, join time, invite code used, score summary (strength, weekly/monthly effort, streak) — only members of that group</li>
+<li>If you migrated from an old profile: old profile name → user ID mapping — system only</li>
+</ul>
+<p>If you link an email address (when that feature is available), it is stored in Firebase Authentication for sign-in only.</p>
+
+<h2>3. Third parties</h2>
+<ul>
+<li><b>Google Firebase</b> (Authentication, Cloud Firestore) stores the data and may process technical data such as IP address for security. <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase privacy</a></li>
+<li><b>YouTube</b> (youtube-nocookie.com) loads an exercise video only when you open it.</li>
+<li><b>Google Fonts</b> serves fonts for the web version.</li>
+</ul>
+<p>No advertising, analytics, tracking or crash-reporting SDKs. Data is not sold or shared for advertising.</p>
+
+<h2>4. Retention and deletion</h2>
+<p>Data is kept until you delete it. In the app: Kayıt › Hesap › <b>Hesabı sil</b> (Delete account). Without the app: see the <a href="hesap_sil.html#en">account deletion page</a>.</p>
+
+<h2>5. Your rights</h2>
+<p>Under KVKK (Turkey) and GDPR you may access, correct or delete your data. Contact us.</p>
+
+<h2>6. Children</h2>
+<p>The app is not directed at children under 13.</p>
+
+<h2>7. Contact</h2>
+<p>Developer and contact: <b>Zeynel</b></p>
+</section>
+</main>
+</body>
+</html>

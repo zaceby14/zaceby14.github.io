@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalistenik hesap silme</title>
+<meta name="description" content="Kalistenik hesabını ve verilerini silme yolları.">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1f22;--muted:#5d636b;--line:#e3e1da;--acc:#1f7a5a;--red:#b3261e;--red-ink:#fff;--warn-bg:#fff4d6;--warn-ink:#6b4e00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121416;--card:#1b1e21;--ink:#eceae4;--muted:#a3a8ae;--line:#2c3034;--acc:#5cc59a;--red:#e0605a;--red-ink:#1a0d0c;--warn-bg:#3a3010;--warn-ink:#f3d98a}}
+:root[data-theme="dark"]{--bg:#121416;--card:#1b1e21;--ink:#eceae4;--muted:#a3a8ae;--line:#2c3034;--acc:#5cc59a;--red:#e0605a;--red-ink:#1a0d0c;--warn-bg:#3a3010;--warn-ink:#f3d98a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;line-height:1.2;margin:8px 0 4px}
+h2{font-size:1.15rem;margin:26px 0 8px}
+p,li{margin:6px 0}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+ol{padding-left:22px;margin:6px 0}
+ol li::marker{font-weight:700;color:var(--acc)}
+.path{display:inline-block;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.ph{background:var(--warn-bg);color:var(--warn-ink);border-radius:6px;padding:1px 6px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a{color:var(--acc)}
+.lang{display:flex;gap:8px;margin:0 0 8px}
+.lang a{font-size:.9rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink);background:var(--card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;border:0;font:600 1rem system-ui,sans-serif;cursor:pointer}
+.btn.red{background:var(--red);color:var(--red-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+input{width:100%;min-height:44px;margin:8px 0;padding:0 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#sonuc{margin-top:10px;font-weight:600}
+.ok{color:var(--acc)}.err{color:var(--red)}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0 8px}
+</style>
+</head>
+<body>
+<main>
+<nav class="lang"><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
+
+<section id="tr" lang="tr">
+<h1>Hesabını sil</h1>
+<p class="sub">Kalistenik · geliştirici: Zeynel</p>
+
+<div class="card" id="buradaKart" hidden>
+<h2 style="margin-top:0">Bu cihazda karakterin var</h2>
+<p>Karakter: <b id="karAd"></b></p>
+<p>Silmek için adını yaz:</p>
+<input id="onayAd" autocomplete="off" aria-label="Karakter adı">
+<div class="row"><button class="btn red" id="silBtn" disabled>Hesabı sil</button></div>
+<p id="sonuc" role="status"></p>
+</div>
+
+<h2>Uygulamadan</h2>
+<div class="card">
+<ol>
+<li>Uygulamayı aç.</li>
+<li><span class="path">Kayıt</span> sekmesine git.</li>
+<li>En altta <span class="path">Hesap</span> kartında <span class="path">Hesabı sil</span>.</li>
+<li>Karakter adını yazıp onayla.</li>
+</ol>
+</div>
+
+<h2>Uygulama olmadan</h2>
+<div class="card">
+<p>Karakterini açtığın tarayıcıda bu sayfanın altındaki silme bölümünü kullan: karakter adını yaz, sil.</p>
+<p>Yardım için: <b>Zeynel</b>.</p>
+</div>
+
+<h2>Ne silinir</h2>
+<ul>
+<li>Karakterin (ad, goril) ve anonim hesabın</li>
+<li>Bulut yedeğin: program, seviyeler, kayıtlar, notlar, testler</li>
+<li>Bütün localardaki üyelik satırın ve puan özetin</li>
+<li>Eski profilden geçtiysen eşleme kaydı</li>
+</ul>
+<h2>Ne kalır</h2>
+<ul>
+<li>Kurduğun locada başka üye varsa loca kalır; kuruculuk en eski üyeye geçer. Kimse yoksa loca da silinir.</li>
+<li>Telefondaki misafir kayıtları ve kendi ses dosyaların telefonda kalır; uygulamayı silince gider.</li>
+</ul>
+<p>Silme geri alınamaz. Ayrıntı: <a href="gizlilik.html">Gizlilik politikası</a></p>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>Delete your account</h1>
+<p class="sub">Kalistenik · developer: Zeynel</p>
+<h2>In the app</h2>
+<div class="card"><ol>
+<li>Open the app.</li>
+<li>Go to the <span class="path">Kayıt</span> (Log) tab.</li>
+<li>In the <span class="path">Hesap</span> (Account) card, tap <span class="path">Hesabı sil</span> (Delete account).</li>
+<li>Type your character name to confirm.</li>
+</ol></div>
+<h2>Without the app</h2>
+<div class="card">
+<p>In the browser where you created your character, use the delete section at the bottom of this page: type your character name and delete. Help: <b>Zeynel</b>.</p>
+</div>
+<h2>What is deleted</h2>
+<p>Your character and anonymous account, cloud backup (program, levels, workout log, notes, tests), all group memberships and score summaries, and any old-profile mapping.</p>
+<h2>What is kept</h2>
+<p>A group you founded stays if it has other members (ownership passes to the oldest member). Guest data and your own sound files stay on your device until you uninstall the app.</p>
+<p>See the <a href="gizlilik.html#en">privacy policy</a>.</p>
+</section>
+</main>
+<script src="hesap_sil.js"></script>
+<script>
+(function(){
+  /* web sürümünde aynı adresteyse (zaceby14.github.io) karakter bu tarayıcıda bulunur ve buradan silinebilir */
+  let k=null;try{k=JSON.parse(localStorage.getItem('kal-karakter')||'null');}catch(e){}
+  if(!k||!k.ad||!window.HesapSil)return;
+  const $=id=>document.getElementById(id);
+  $('buradaKart').hidden=false;$('karAd').textContent=k.ad;
+  const norm=s=>String(s||'').trim().toLocaleLowerCase('tr');
+  $('onayAd').addEventListener('input',e=>{$('silBtn').disabled=norm(e.target.value)!==norm(k.ad);});
+  $('silBtn').addEventListener('click',async()=>{
+    const b=$('silBtn'),s=$('sonuc');b.disabled=true;s.className='';s.textContent='Siliniyor…';
+    const r=await HesapSil.sil({uid:k.uid});
+    if(r.ok){s.className='ok';s.textContent='Hesabın silindi.';$('onayAd').disabled=true;}
+    else{s.className='err';s.textContent=r.hata||'Olmadı. Tekrar dene.';b.disabled=false;}
+  });
+})();
+</script>
+</body>
+</html>
