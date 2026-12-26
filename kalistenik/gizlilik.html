@@ -37,10 +37,10 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
 
 <section id="tr" lang="tr">
 <h1>Gizlilik politikası</h1>
-<p class="sub">Kalistenik · Son güncelleme: 13.12.2026</p>
+<p class="sub">Kalistenik · Son güncelleme: 25.12.2026</p>
 
 <div class="card">
-<p><b>Kısaca:</b> Gerçek adını, telefonunu ya da konumunu istemeyiz. Reklam yok, izleme yok, veri satışı yok. Antrenman kayıtların önce telefonunda, karakter kurarsan ayrıca Google Firebase'de yedeklenir. Hesabını istediğin an silebilirsin.</p>
+<p><b>Kısaca:</b> Gerçek adını, telefonunu ya da konumunu istemeyiz. Şehir ve Instagram yazmak isteğe bağlı. Reklam yok, izleme yok, veri satışı yok. Antrenman kayıtların önce telefonunda, karakter kurarsan ayrıca Google Firebase'de yedeklenir. Hesabını istediğin an silebilirsin.</p>
 </div>
 
 <h2>1. Telefonunda saklananlar</h2>
@@ -61,11 +61,11 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
 <tr><td>Rastgele kullanıcı kimliği (anonim giriş, Firebase Authentication)</td><td>Yalnız sistem</td></tr>
 <tr><td>Takma ad, goril, oluşturma zamanı, loca listen</td><td>Yalnız sen</td></tr>
 <tr><td>Yedek: program, seviyeler, antrenman kayıtları ve notlar, testler</td><td>Yalnız sen</td></tr>
-<tr><td>Loca satırın: takma ad, goril, rol, katılma zamanı, kullandığın davet kodu, puan özeti (güç, haftalık/aylık emek, seri)</td><td>Yalnız o locanın üyeleri</td></tr>
+<tr><td>Loca satırın: takma ad, goril, rol, katılma zamanı, kullandığın davet kodu, puan özeti (güç, haftalık/aylık emek, bu haftaki gün sayısı); yazdıysan şehir, ilçe ve Instagram</td><td>Yalnız o locanın üyeleri</td></tr>
 <tr><td>Eski profilden geçtiysen: eski profil adı → kullanıcı kimliğin eşlemesi</td><td>Yalnız sistem</td></tr>
 </table>
 </div>
-<p>Locada notların, kayıtların, seviyelerin ve programın <b>görünmez</b>; yalnız ad, goril ve puan sayıları görünür.</p>
+<p>Locada notların, kayıtların, seviyelerin ve programın <b>görünmez</b>; yalnız ad, goril, puan sayıları, gün sayısı ve yazdıysan şehir ile Instagram görünür. Bir üyenin Instagram adına dokunursan instagram.com açılır.</p>
 <p><b>E-posta bağlarsan</b>: e-posta adresin yalnız giriş için Firebase Authentication'da saklanır, kimseye gösterilmez.</p>
 
 <h2>3. Üçüncü taraflar</h2>
@@ -77,10 +77,11 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
 <p>Reklam, analiz (analytics), izleme ya da çökme raporu aracı kullanılmaz. Veri satılmaz, reklam için paylaşılmaz.</p>
 
 <h2>4. İstemediklerimiz</h2>
-<p>Gerçek ad, telefon, konum, rehber, kamera, mikrofon, sağlık uygulaması verisi istenmez.</p>
+<p>Gerçek ad, telefon, konum izni, rehber, mikrofon, sağlık uygulaması verisi istenmez.</p>
+<p><b>Kamera</b> yalnız “Kamerayla kontrol et”e basarsan açılır. Görüntü telefonunda işlenir; kaydedilmez, gönderilmez.</p>
 
 <h2>5. Güvenlik</h2>
-<p>Bağlantılar HTTPS ile şifrelidir. Firestore kuralları, kişisel belgelerini yalnız senin, loca satırlarını yalnız loca üyelerinin okumasına izin verir.</p>
+<p>Bağlantılar HTTPS ile şifrelidir. Firestore kuralları, kişisel belgelerini yalnız senin, loca satırlarını yalnız loca üyelerinin okumasına izin verir. Uygulamayla gelen hazır arkadaş profillerinin yedeği eski sistemde de durur; orası bu korumanın dışındadır.</p>
 
 <h2>6. Saklama ve silme</h2>
 <ul>
@@ -105,10 +106,10 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
 
 <section id="en" lang="en">
 <h1>Privacy policy</h1>
-<p class="sub">Kalistenik · Last updated: 13.12.2026</p>
+<p class="sub">Kalistenik · Last updated: 25.12.2026</p>
 
 <div class="card">
-<p><b>In short:</b> We do not ask for your real name, phone number or location. No ads, no tracking, no data sales. Your workout data lives on your device and, if you create a character, is backed up to Google Firebase. You can delete your account at any time.</p>
+<p><b>In short:</b> We do not ask for your real name, phone number or location. City and Instagram are optional. No ads, no tracking, no data sales. Your workout data lives on your device and, if you create a character, is backed up to Google Firebase. You can delete your account at any time.</p>
 </div>
 
 <h2>1. Stored on your device</h2>
@@ -126,8 +127,8 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
 <li>A random user ID (anonymous sign-in, Firebase Authentication) — system only</li>
 <li>Nickname, avatar, creation time, list of your groups ("loca") — only you</li>
 <li>Backup of your program, levels, workout log, notes and tests — only you</li>
-<li>Your group row: nickname, avatar, role, join time, invite code used, score summary (strength, weekly/monthly effort, streak) — only members of that group</li>
-<li>If you migrated from an old profile: old profile name → user ID mapping — system only</li>
+<li>Your group row: nickname, avatar, role, join time, invite code used, score summary (strength, weekly/monthly effort, training days this week) and, if you enter them, city, district and Instagram name — only members of that group</li>
+<li>If you migrated from an old profile: old profile name → user ID mapping — system only. Backups of the built-in friend profiles are also kept in the old system, outside these access rules</li>
 </ul>
 <p>If you link an email address (when that feature is available), it is stored in Firebase Authentication for sign-in only.</p>
 

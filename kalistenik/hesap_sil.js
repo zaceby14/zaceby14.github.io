@@ -128,7 +128,7 @@
       /* 5. yerel */
       if(o.yerel)await yerelTemizle({storage:o.storage,idb:o.idb,mod:o.yerel,kuru:o.kuru,kar,adim});
       out.ok=true;return out;
-    }catch(e){out.hata=e.message||String(e);return out;}
+    }catch(e){const m=String(e&&e.message||e);out.hata=/fetch|network|load failed|Çevrimdışı/i.test(m)?'İnternet yok. Bağlanınca yeniden dene.':/^(okuma|liste) /.test(m)?'Olmadı. Biraz sonra yeniden dene.':m;return out;}
   }
 
   /* 'karakter': yalnız bu karakterin anahtarları (aynı cihazdaki eski profiller kalır).
@@ -139,7 +139,7 @@
     let sil;
     if(mod==='hepsi')sil=keys.filter(k=>k.startsWith('kal-'));
     else{const p=kar&&kar.eski?kar.eski:'kar';
-      const tam=new Set(['kal-karakter','kal-auth','kal-loca-sec','kal-loca-onbellek','kal-loca-ozet','kal-state-v4-'+p,'kal-run-'+p,'kal-wz-'+p,'kal-ayak-'+p]);
+      const tam=new Set(['kal-karakter','kal-auth','kal-loca-sec','kal-loca-onbellek','kal-loca-ozet','kal-loca-bilgi','kal-loca-davet','kal-loca-haber','kal-loca-bek','kal-oturum-kapali','kal-state-v4-'+p,/*LOCA-2512*/'kal-run-'+p,'kal-wz-'+p,'kal-ayak-'+p,'kal-taban-'+p,'kal-yedek-'+p,'kal-bozuk-'+p,'kal-lb-sec-'+p,'kal-koc-son-'+p]);
       sil=keys.filter(k=>tam.has(k));
       const prof=storage.getItem('kal-profil');if(prof===p)sil.push('kal-profil');}
     for(const k of sil){if(!kuru)try{storage.removeItem(k);}catch(e){}adim('yerel',k,kuru?'plan':'tamam');}
@@ -149,3 +149,4 @@
 
   root.HesapSil={sil,yerelTemizle,_surum:1};
 })(typeof window!=='undefined'?window:globalThis);
+/*VERI-2512*/
