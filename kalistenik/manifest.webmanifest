@@ -35,5 +35,42 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "Bugünkü antrenman",
+   "short_name": "Antrenman",
+   "url": "./",
+   "icons": [
+    {
+     "src": "ikon/192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Gelişimim",
+   "short_name": "Gelişim",
+   "url": "./#kayit",
+   "icons": [
+    {
+     "src": "ikon/192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Hareketler",
+   "url": "./#hareket",
+   "icons": [
+    {
+     "src": "ikon/192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
  ]
 }
