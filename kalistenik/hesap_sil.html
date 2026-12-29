@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kalistenik hesap silme</title>
 <meta name="description" content="Kalistenik hesabını ve verilerini silme yolları.">
+<script>try{var t=localStorage.getItem('kal-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme:dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="ikon/32.png">
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1f22;--muted:#5d636b;--line:#e3e1da;--acc:#1f7a5a;--red:#b3261e;--red-ink:#fff;--warn-bg:#fff4d6;--warn-ink:#6b4e00}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121416;--card:#1b1e21;--ink:#eceae4;--muted:#a3a8ae;--line:#2c3034;--acc:#5cc59a;--red:#e0605a;--red-ink:#1a0d0c;--warn-bg:#3a3010;--warn-ink:#f3d98a}}
-:root[data-theme="dark"]{--bg:#121416;--card:#1b1e21;--ink:#eceae4;--muted:#a3a8ae;--line:#2c3034;--acc:#5cc59a;--red:#e0605a;--red-ink:#1a0d0c;--warn-bg:#3a3010;--warn-ink:#f3d98a}
+:root{--bg:#f2f4f8;--card:#fff;--ink:#121a22;--muted:#5b6876;--line:#dfe4ea;--acc:#b83c14;--red:#b3261e;--red-ink:#fff;--warn-bg:#fff4d6;--warn-ink:#6b4e00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f14;--card:#161e26;--ink:#e7ecf1;--muted:#93a0ad;--line:#26323d;--acc:#ff7a4d;--red:#e0605a;--red-ink:#1a0d0c;--warn-bg:#3a3010;--warn-ink:#f3d98a}}
+:root[data-theme="dark"]{--bg:#0b0f14;--card:#161e26;--ink:#e7ecf1;--muted:#93a0ad;--line:#26323d;--acc:#ff7a4d;--red:#e0605a;--red-ink:#1a0d0c;--warn-bg:#3a3010;--warn-ink:#f3d98a}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -24,7 +27,7 @@ ol li::marker{font-weight:700;color:var(--acc)}
 .ph{background:var(--warn-bg);color:var(--warn-ink);border-radius:6px;padding:1px 6px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 a{color:var(--acc)}
 .lang{display:flex;gap:8px;margin:0 0 8px}
-.lang a{font-size:.9rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink);background:var(--card)}
+.lang a{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;padding:0 16px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink);background:var(--card)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;border:0;font:600 1rem system-ui,sans-serif;cursor:pointer}
 .btn.red{background:var(--red);color:var(--red-ink)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -34,10 +37,13 @@ input{width:100%;min-height:44px;margin:8px 0;padding:0 12px;font:inherit;color:
 #sonuc{margin-top:10px;font-weight:600}
 .ok{color:var(--acc)}.err{color:var(--red)}
 hr{border:0;border-top:1px solid var(--line);margin:36px 0 8px}
+.don{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 14px;color:var(--ink);font-weight:700;text-decoration:none}
+.don img{display:block;border-radius:9px}.don span{margin-left:auto;color:var(--acc);font-weight:600}
 </style>
 </head>
 <body>
 <main>
+<a class="don" href="./"><img src="ikon/192.png" width="36" height="36" alt="">Kalistenik<span>Uygulamaya dön</span></a>
 <nav class="lang"><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
 
 <section id="tr" lang="tr">
@@ -57,8 +63,8 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 8px}
 <div class="card">
 <ol>
 <li>Uygulamayı aç.</li>
-<li><span class="path">Kayıt</span> sekmesine git.</li>
-<li>En altta <span class="path">Hesap</span> kartında <span class="path">Hesabı sil</span>.</li>
+<li>Sağ üstteki gorile dokun: <span class="path">Ayarlar</span> açılır.</li>
+<li>En altta <span class="path">Hesap</span> bölümünde <span class="path">Hesabı sil</span>.</li>
 <li>Karakter adını yazıp onayla.</li>
 </ol>
 </div>
@@ -72,7 +78,7 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 8px}
 <h2>Ne silinir</h2>
 <ul>
 <li>Karakterin (ad, goril) ve anonim hesabın</li>
-<li>Bulut yedeğin: program, seviyeler, kayıtlar, notlar, testler</li>
+<li>Bulut yedeğin: program, seviyeler, kayıtlar, notlar, testler, vücut ölçülerin, sağlık cevapların</li>
 <li>Bütün localardaki üyelik satırın ve puan özetin</li>
 <li>Bu telefondaki karakter kaydın, şehir ve Instagram bilgin</li>
 </ul>
@@ -80,7 +86,7 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 8px}
 <ul>
 <li>Kurduğun locada başka üye varsa loca kalır; kuruculuk en eski üyeye geçer. Kimse yoksa loca da silinir.</li>
 <li>Hazır arkadaş profilinden geçtiysen eski sistemdeki yedek ve ad eşlemesi kalır. Silinmesi için Zeynel’e yaz.</li>
-<li>Telefondaki misafir kayıtları ve kendi ses dosyaların telefonda kalır; uygulamayı silince gider.</li>
+<li>Telefondaki misafir kayıtları ve kendi ses dosyaların telefonda kalır; uygulamayı silince gider. Aldığın yedek dosyası da kaydettiğin yerde kalır.</li>
 </ul>
 <p>Silme geri alınamaz. Ayrıntı: <a href="gizlilik.html">Gizlilik politikası</a></p>
 </section>
@@ -93,8 +99,8 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 8px}
 <h2>In the app</h2>
 <div class="card"><ol>
 <li>Open the app.</li>
-<li>Go to the <span class="path">Kayıt</span> (Log) tab.</li>
-<li>In the <span class="path">Hesap</span> (Account) card, tap <span class="path">Hesabı sil</span> (Delete account).</li>
+<li>Tap the gorilla at the top right: <span class="path">Ayarlar</span> (Settings) opens.</li>
+<li>At the bottom, under <span class="path">Hesap</span> (Account), tap <span class="path">Hesabı sil</span> (Delete account).</li>
 <li>Type your character name to confirm.</li>
 </ol></div>
 <h2>Without the app</h2>
@@ -102,9 +108,9 @@ hr{border:0;border-top:1px solid var(--line);margin:36px 0 8px}
 <p>In the browser where you created your character, open this page: the delete section appears at the top. Type your character name and delete. Help: <b>Zeynel</b>.</p>
 </div>
 <h2>What is deleted</h2>
-<p>Your character and anonymous account, cloud backup (program, levels, workout log, notes, tests), all group memberships and score summaries.</p>
+<p>Your character and anonymous account, cloud backup (program, levels, workout log, notes, tests, body measurements, health answers), all group memberships and score summaries.</p>
 <h2>What is kept</h2>
-<p>A group you founded stays if it has other members (ownership passes to the oldest member). Guest data and your own sound files stay on your device until you uninstall the app. If you came from a built-in friend profile, its backup in the old system and the name mapping are kept; ask Zeynel to remove them.</p>
+<p>A group you founded stays if it has other members (ownership passes to the oldest member). Guest data and your own sound files stay on your device until you uninstall the app. A backup file you saved stays where you put it. If you came from a built-in friend profile, its backup in the old system and the name mapping are kept; ask Zeynel to remove them.</p>
 <p>See the <a href="gizlilik.html#en">privacy policy</a>.</p>
 </section>
 </main>

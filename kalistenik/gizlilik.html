@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kalistenik gizlilik politikası</title>
 <meta name="description" content="Kalistenik uygulaması hangi veriyi nerede saklar, kim görür, nasıl silinir.">
+<script>try{var t=localStorage.getItem('kal-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme:dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="ikon/32.png">
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1f22;--muted:#5d636b;--line:#e3e1da;--acc:#1f7a5a;--warn-bg:#fff4d6;--warn-ink:#6b4e00}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121416;--card:#1b1e21;--ink:#eceae4;--muted:#a3a8ae;--line:#2c3034;--acc:#5cc59a;--warn-bg:#3a3010;--warn-ink:#f3d98a}}
-:root[data-theme="dark"]{--bg:#121416;--card:#1b1e21;--ink:#eceae4;--muted:#a3a8ae;--line:#2c3034;--acc:#5cc59a;--warn-bg:#3a3010;--warn-ink:#f3d98a}
+:root{--bg:#f2f4f8;--card:#fff;--ink:#121a22;--muted:#5b6876;--line:#dfe4ea;--acc:#b83c14;--warn-bg:#fff4d6;--warn-ink:#6b4e00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f14;--card:#161e26;--ink:#e7ecf1;--muted:#93a0ad;--line:#26323d;--acc:#ff7a4d;--warn-bg:#3a3010;--warn-ink:#f3d98a}}
+:root[data-theme="dark"]{--bg:#0b0f14;--card:#161e26;--ink:#e7ecf1;--muted:#93a0ad;--line:#26323d;--acc:#ff7a4d;--warn-bg:#3a3010;--warn-ink:#f3d98a}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -26,18 +29,21 @@ ul{padding-left:20px;margin:6px 0}
 .ph{background:var(--warn-bg);color:var(--warn-ink);border-radius:6px;padding:1px 6px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 a{color:var(--acc)}
 .lang{display:flex;gap:8px;margin:0 0 8px}
-.lang a{font-size:.9rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink);background:var(--card)}
+.lang a{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;padding:0 16px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink);background:var(--card)}
 code{font-size:.88em;background:var(--line);padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
 hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
+.don{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 14px;color:var(--ink);font-weight:700;text-decoration:none}
+.don img{display:block;border-radius:9px}.don span{margin-left:auto;color:var(--acc);font-weight:600}
 </style>
 </head>
 <body>
 <main>
+<a class="don" href="./"><img src="ikon/192.png" width="36" height="36" alt="">Kalistenik<span>Uygulamaya dön</span></a>
 <nav class="lang"><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
 
 <section id="tr" lang="tr">
 <h1>Gizlilik politikası</h1>
-<p class="sub">Kalistenik · Son güncelleme: 27.12.2026</p>
+<p class="sub">Kalistenik · Son güncelleme: 29.12.2026</p>
 
 <div class="card">
 <p><b>Kısaca:</b> Gerçek adını, telefonunu ya da konumunu istemeyiz. Şehir ve Instagram yazmak isteğe bağlı. Reklam yok, izleme yok, veri satışı yok. Antrenman kayıtların önce telefonunda, karakter kurarsan ayrıca Google Firebase'de yedeklenir. Hesabını istediğin an silebilirsin.</p>
@@ -48,6 +54,8 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
 <ul>
 <li>Programın, hareket seviyelerin, antrenman kayıtların ve notların</li>
 <li>Hareket işaretlerin (kolay / zor / ağrı) ve test sonuçların</li>
+<li>Vücut ölçülerin (kilo, bel, esneklik) ve cinsiyet seçimin, girdiysen</li>
+<li>Sağlık programı kurduysan seçtiğin bölge ve ağrı cevabın</li>
 <li>Ayarlar (ses açık/kapalı, görünüm, sihirbaz cevapları: gün sayısı, aletler, hedefler)</li>
 <li>Karakterin (takma ad, goril) ve oturum anahtarı</li>
 <li>Eklediğin kendi ses dosyaların (yalnız telefonda kalır, hiçbir yere gönderilmez)</li>
@@ -61,12 +69,14 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
 <tr><th>Veri</th><th>Kim görür</th></tr>
 <tr><td>Rastgele kullanıcı kimliği (anonim giriş, Firebase Authentication)</td><td>Yalnız sistem</td></tr>
 <tr><td>Takma ad, goril, oluşturma zamanı, loca listen</td><td>Yalnız sen</td></tr>
-<tr><td>Yedek: program, seviyeler, antrenman kayıtları ve notlar, testler</td><td>Yalnız sen</td></tr>
-<tr><td>Loca satırın: takma ad, goril, rol, katılma zamanı, kullandığın davet kodu, puan özeti (güç, haftalık/aylık emek, bu haftaki gün sayısı); yazdıysan şehir, ilçe ve Instagram</td><td>Yalnız o locanın üyeleri</td></tr>
+<tr><td>Yedek: program, seviyeler, antrenman kayıtları ve notlar, hareket işaretleri, testler</td><td>Yalnız sen</td></tr>
+<tr><td>Vücut ölçülerin: kilo, bel, esneklik; cinsiyet seçimin</td><td>Yalnız sen</td></tr>
+<tr><td>Sağlık programı kurduysan seçtiğin bölge ve ağrı cevabın</td><td>Yalnız sen</td></tr>
+<tr><td>Loca satırın: takma ad, goril, rol, katılma zamanı, kullandığın davet kodu, puan özeti (güç, haftalık/aylık emek, bu haftaki gün sayısı); programın (hareketler, set, kilo; sağlık programında yazılmaz); yazdıysan şehir, ilçe ve Instagram</td><td>Yalnız o locanın üyeleri</td></tr>
 <tr><td>Eski profilden geçtiysen: eski profil adı → kullanıcı kimliğin eşlemesi</td><td>Yalnız sistem</td></tr>
 </table>
 </div>
-<p>Locada notların, kayıtların, seviyelerin ve programın <b>görünmez</b>; yalnız ad, goril, puan sayıları, gün sayısı ve yazdıysan şehir ile Instagram görünür. Bir üyenin Instagram adına dokunursan instagram.com açılır.</p>
+<p>Locada notların, kayıtların, vücut ölçülerin ve sağlık cevapların <b>görünmez</b>. Ad, goril, puan sayıları, gün sayısı, programın (hareketler, set, kilo) ve yazdıysan şehir ile Instagram görünür. Sağlık programı görünmez. Bir üyenin Instagram adına dokunursan instagram.com açılır.</p>
 <p><b>E-posta bağlarsan</b>: e-posta adresin yalnız giriş için Firebase Authentication'da saklanır, kimseye gösterilmez.</p>
 
 <h2>3. Üçüncü taraflar</h2>
@@ -87,8 +97,9 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
 <h2>6. Saklama ve silme</h2>
 <ul>
 <li>Veriler sen silene kadar saklanır.</li>
-<li><b>Uygulamada:</b> Kayıt › Hesap › <b>Hesabı sil</b>. Karakterin, yedeğin, loca satırların ve anonim hesabın silinir. Kurucusu olduğun locada kuruculuk en eski üyeye geçer; başka üye yoksa loca silinir.</li>
+<li><b>Uygulamada:</b> sağ üstteki gorile dokun › Hesap › <b>Hesabı sil</b>. Karakterin, yedeğin, loca satırların ve anonim hesabın silinir. Kurucusu olduğun locada kuruculuk en eski üyeye geçer; başka üye yoksa loca silinir.</li>
 <li><b>Uygulama olmadan:</b> <a href="hesap_sil.html">Hesap silme sayfası</a>.</li>
+<li>Yedek dosyasını (Ayarlar › Yedek › Dosyaya al) yalnız sen alırsın; nereye kaydettiysen orada durur, bize gelmez.</li>
 <li>Misafir verisi yalnız telefondadır; uygulamayı silmek ya da tarayıcı verisini temizlemek onu siler.</li>
 </ul>
 
@@ -107,7 +118,7 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
 
 <section id="en" lang="en">
 <h1>Privacy policy</h1>
-<p class="sub">Kalistenik · Last updated: 27.12.2026</p>
+<p class="sub">Kalistenik · Last updated: 29.12.2026</p>
 
 <div class="card">
 <p><b>In short:</b> We do not ask for your real name, phone number or location. City and Instagram are optional. No ads, no tracking, no data sales. Your workout data lives on your device and, if you create a character, is backed up to Google Firebase. You can delete your account at any time.</p>
@@ -117,6 +128,8 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
 <ul>
 <li>Your program, exercise levels, workout log and notes</li>
 <li>Exercise feedback (easy / hard / pain) and test results</li>
+<li>Your body measurements (weight, waist, flexibility) and gender choice, if you enter them</li>
+<li>If you set up a health program: the body area you chose and your answer about pain</li>
 <li>Settings (sound, view, setup answers: days per week, equipment, goals)</li>
 <li>Your character (nickname, gorilla avatar) and sign-in token</li>
 <li>Sound files you add yourself (never uploaded)</li>
@@ -128,8 +141,10 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
 <ul>
 <li>A random user ID (anonymous sign-in, Firebase Authentication) — system only</li>
 <li>Nickname, avatar, creation time, list of your groups ("loca") — only you</li>
-<li>Backup of your program, levels, workout log, notes and tests — only you</li>
-<li>Your group row: nickname, avatar, role, join time, invite code used, score summary (strength, weekly/monthly effort, training days this week) and, if you enter them, city, district and Instagram name — only members of that group</li>
+<li>Backup of your program, levels, workout log, notes, exercise feedback and tests — only you</li>
+<li>Your body measurements: weight, waist, flexibility; your gender choice — only you</li>
+<li>If you set up a health program: the body area you chose and your answer about pain — only you</li>
+<li>Your group row: nickname, avatar, role, join time, invite code used, score summary (strength, weekly/monthly effort, training days this week), your program (exercises, sets, weights; never a health program) and, if you enter them, city, district and Instagram name — only members of that group</li>
 <li>If you migrated from an old profile: old profile name → user ID mapping — system only. Backups of the built-in friend profiles are also kept in the old system, outside these access rules</li>
 </ul>
 <p>If you link an email address (when that feature is available), it is stored in Firebase Authentication for sign-in only.</p>
@@ -145,7 +160,7 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0 8px}
 <p><b>Camera</b> opens only when you tap “Kamerayla kontrol et” or “Kamerayla çek”. During form checks the image is processed on your device and never saved or sent. A progress photo you take stays only on your device.</p>
 
 <h2>4. Retention and deletion</h2>
-<p>Data is kept until you delete it. In the app: Kayıt › Hesap › <b>Hesabı sil</b> (Delete account). Without the app: see the <a href="hesap_sil.html#en">account deletion page</a>.</p>
+<p>Data is kept until you delete it. In the app: tap the gorilla at the top right › Hesap (Account) › <b>Hesabı sil</b> (Delete account). A backup file (Ayarlar › Yedek › Dosyaya al) is made only by you and stays where you save it. Without the app: see the <a href="hesap_sil.html#en">account deletion page</a>.</p>
 
 <h2>5. Your rights</h2>
 <p>Under KVKK (Turkey) and GDPR you may access, correct or delete your data. Contact us.</p>
